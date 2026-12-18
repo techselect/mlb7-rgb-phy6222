@@ -72,6 +72,7 @@ docs/
   BUILD.md        build + flash + boot-log capture + recovery
   PROTOCOL.md     the GATT command protocol (opcode table)
   JOURNEY.md      the reverse-engineering story: findings, dead ends, and fixes
+  FINDINGS.md     exhaustive technical discovery log — every register, offset, quirk, dead end
 ```
 
 ## What's NOT here (and why)

@@ -2,7 +2,7 @@
 
 A dense, enumerated catalog of every discovery made while reverse-engineering the **Monster Basics
 Multicolor Light Bar (`MLB7-1097-RGB`)** and building custom firmware for it. Narrative/story is in
-[`docs/JOURNEY.md`](docs/JOURNEY.md); this file is the raw technical record — registers, addresses,
+[`JOURNEY.md`](JOURNEY.md); this file is the raw technical record — registers, addresses,
 offsets, values, quirks, and dead ends.
 
 Conventions: addresses are hex. "XIP" = execute-in-place flash window at `0x11000000`. "Stock" =

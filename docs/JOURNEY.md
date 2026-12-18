@@ -3,7 +3,8 @@
 How this went from "a BLE light with only a basic vendor app" to custom firmware with per-pixel control
 and native Home Assistant integration. The light's official app ("Monster Basics Light Control") did
 color/brightness/modes, but I wanted further capability — per-pixel, no app/cloud dependency, and HA.
-Written up because most of the time was spent on dead ends that are worth not repeating.
+Written up because most of the time was spent on dead ends that are worth not repeating. For the raw,
+enumerated technical catalog (every register, address, and value), see [`FINDINGS.md`](FINDINGS.md).
 
 ## Phase 0 — Dump & reverse-engineer
 Entered the UART ROM bootloader (`UXTDWU` at 9600 → `cmd>>:`), dumped all 256 KB, and decompiled it.
