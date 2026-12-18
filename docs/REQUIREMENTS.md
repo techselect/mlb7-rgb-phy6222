@@ -32,11 +32,11 @@ Confirm the toolchain: `arm-none-eabi-gcc --version` and `make --version`.
 
 ## 3. The Phyplus PHY6222 SDK  (REQUIRED, not included here)
 
-This repo contains **only our own code + patch instructions**; the vendor SDK is proprietary and is not
+This repo contains **only my own code + patch instructions**; the vendor SDK is proprietary and is not
 redistributed. You supply it, then apply [`../firmware/patches/SDK_PATCHES.md`](../firmware/patches/SDK_PATCHES.md).
 
 What you need: the **PhyPlus / Phyplus `PHY62XX_SDK` (3.1.x)** with a GCC-buildable
-`projects/ble_peripheral/extBlePeripheral` project (the base our firmware extends).
+`projects/ble_peripheral/extBlePeripheral` project (the base my firmware extends).
 
 How to acquire it:
 - **From the vendor / distributor:** Phyplus Microelectronics (now part of Zhuhai Jieli / sold via

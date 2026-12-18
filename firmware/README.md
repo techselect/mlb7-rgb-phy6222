@@ -1,7 +1,7 @@
 # Firmware
 
 Custom BLE firmware for the MLB7-1097-RGB light bar (Phyplus **PHY6222** / ST17H66C, ARM Cortex-M0).
-It is the Phyplus `extBlePeripheral` sample plus our WS2812 driver and a small GATT control protocol,
+It is the Phyplus `extBlePeripheral` sample plus my WS2812 driver and a small GATT control protocol,
 built from source with GCC.
 
 ## What's here
@@ -12,7 +12,7 @@ built from source with GCC.
 - `patches/SDK_PATCHES.md` — **every change** to make to the proprietary SDK (it is not included here).
 
 ## Why the SDK isn't included
-The Phyplus/PhyPlus PHY6222 SDK is proprietary. This repo ships only our original code plus exact
+The Phyplus/PhyPlus PHY6222 SDK is proprietary. This repo ships only my original code plus exact
 patch instructions. You supply the SDK.
 
 ## Build

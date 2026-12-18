@@ -1,6 +1,8 @@
 # The journey — findings & struggles
 
-How this went from "a BLE light with no app" to custom firmware with native Home Assistant control.
+How this went from "a BLE light with only a basic vendor app" to custom firmware with per-pixel control
+and native Home Assistant integration. The light's official app ("Monster Basics Light Control") did
+color/brightness/modes, but I wanted further capability — per-pixel, no app/cloud dependency, and HA.
 Written up because most of the time was spent on dead ends that are worth not repeating.
 
 ## Phase 0 — Dump & reverse-engineer
@@ -10,14 +12,14 @@ Stock is a Phyplus-SDK BLE RGB light (GATT service `0x2022`, a writable command 
 R/G/B PWM as first assumed.
 
 ## Phase 1 — In-place stock patching (worked, but bare-metal)
-Found stock's app-entry function pointer and overwrote it (≤92 bytes) to run our own code on boot.
+Found stock's app-entry function pointer and overwrote it (≤92 bytes) to run my own code on boot.
 This proved UART on P9 and lit the strip — but it runs bare-metal and **bypasses stock's BLE stack**, so
 it couldn't present a BLE light to Home Assistant. Useful for hardware bring-up, not for the end goal.
 
 ## Phase 2 — The multi-day "nothing boots" blocker
 Every rebuilt/overlaid image was dead — no UART, no BLE, no LEDs — **including a known-good third-party
-build**. Restoring the full stock dump always booted, so it wasn't the flasher, the chip, our code, or
-the UART pin. We ruled out (offline): XIP `src==dest`, valid `[SP,PC]` entry vectors, self-contained
+build**. Restoring the full stock dump always booted, so it wasn't the flasher, the chip, my code, or
+the UART pin. I ruled out (offline): XIP `src==dest`, valid `[SP,PC]` entry vectors, self-contained
 segments, and the segment table (zeroing it killed stock boot → the ROM *does* boot via that table).
 
 **The finding:** it was a **hardware-init / ROM hand-off incompatibility** — the firmware's own early
@@ -29,7 +31,7 @@ all 32 LEDs. Facts learned here:
   hangs → change the divisor by pulse-resetting the UART0 module.
 
 ## Phase 3 — A real BLE stack: use the original SDK's `extBlePeripheral`
-A third-party from-scratch stack could light LEDs but its **BLE hung** on this chip. So we switched to
+A third-party from-scratch stack could light LEDs but its **BLE hung** on this chip. So I switched to
 the **original SDK's `extBlePeripheral`** — the exact stack the stock firmware uses, hence
 clock/flash-compatible. Getting that incomplete, GCC-14-hostile SDK to build from source needed grafted
 `clock`/`dma` drivers, a tiny `libc`, an extracted precompiled RF object (compiling it from source was
@@ -37,7 +39,7 @@ unreliable; linking the whole archive double-defined the advertising patches), a
 (All detailed in `firmware/patches/SDK_PATCHES.md`.)
 
 ## Phase 4 — Two linker boot bugs (found with bare-metal UART probes)
-We sprinkled `main()` with a self-contained UART probe (markers `#A`…`#H`) that doesn't depend on the
+I sprinkled `main()` with a self-contained UART probe (markers `#A`…`#H`) that doesn't depend on the
 SDK clock or log, and watched where boot stopped.
 - **Bug #1 — jump table garbage-collected → hang in `drv_irq_init`.** The ROM-only-referenced
   `jump_table_base` was dropped by `--gc-sections`; nothing at `0x1FFF0000` → ROM hangs (`#A` prints,
@@ -58,7 +60,7 @@ connections) and matches the WS2812 SPI divider (`BAUDR = 5`).
 ## Phase 6 — Visible, then lit & controllable
 Advertising was invisible because the sample defaults to **CODED-PHY extended advertising** — phones and
 BlueZ can't see that. Switching to **legacy connectable `ADV_IND` on 1M PHY** (`-DLEGACY`) made it show
-up everywhere. Then we added the WS2812 driver + a small GATT command protocol on characteristic
+up everywhere. Then I added the WS2812 driver + a small GATT command protocol on characteristic
 `0xFFF5`, made the animation flicker-free (interrupt-guarded SPI blast, no logging mid-frame), and built
 a Windows CLI and a Home Assistant integration on top. Done.
 

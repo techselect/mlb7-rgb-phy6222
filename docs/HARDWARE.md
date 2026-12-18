@@ -1,8 +1,9 @@
 # Hardware
 
 ## The device
-Monster Basics Multicolor Light Bar (sound-reactive equalizer), marked **`MLB7-1097-RGB`** — a cheap
-BLE RGB light bar with no usable official app/integration.
+Monster Basics Multicolor Light Bar (sound-reactive equalizer), marked **`MLB7-1097-RGB`** — a budget
+BLE RGB light bar. It has an official app ("Monster Basics Light Control") for basic
+color/brightness/modes, but no open, per-pixel, or Home Assistant control — which is what this project adds.
 
 | Item | Value |
 |---|---|

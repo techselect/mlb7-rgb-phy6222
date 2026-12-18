@@ -3,7 +3,7 @@
 # build.sh - assemble + build the MLB7-1097-RGB firmware against your Phyplus PHY6222 SDK.
 #
 # The Phyplus SDK is proprietary and NOT shipped in this repo. This script:
-#   1. copies our own sources (firmware/src/*) into the SDK's extBlePeripheral project,
+#   1. copies my own sources (firmware/src/*) into the SDK's extBlePeripheral project,
 #   2. preflight-checks that the SDK patches from firmware/patches/SDK_PATCHES.md are applied,
 #   3. runs `make`,
 #   4. verifies the output .hex/.elf layout and copies the .hex into ./dist/.
@@ -15,7 +15,7 @@
 #   MLB7_SDK_PROJECT=/path/to/.../extBlePeripheral ./build.sh
 #
 # Options:
-#   --copy-only   copy our sources + run preflight checks, but do not build
+#   --copy-only   copy my sources + run preflight checks, but do not build
 #   --strict      treat preflight warnings as fatal errors
 #   -h|--help     show this help
 #
@@ -64,8 +64,8 @@ if [ "$COPY_ONLY" -eq 0 ]; then
     command -v arm-none-eabi-gcc >/dev/null 2>&1 || die "'arm-none-eabi-gcc' not found (install the arm-none-eabi toolchain)."
 fi
 
-# ---- 1. copy our sources ----
-info "Copying our sources into $SDK_PROJECT/source/"
+# ---- 1. copy my sources ----
+info "Copying my sources into $SDK_PROJECT/source/"
 for f in mlb7_ws2812.c mlb7_ws2812.h mlb7_probe.c mlb7_probe.h; do
     [ -f "$SRC_DIR/$f" ] || die "missing repo source: $SRC_DIR/$f"
     cp "$SRC_DIR/$f" "$SDK_PROJECT/source/$f"

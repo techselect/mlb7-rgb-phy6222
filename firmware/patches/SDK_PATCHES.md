@@ -1,8 +1,8 @@
 # SDK patch instructions
 
-The firmware is the Phyplus **`extBlePeripheral`** sample from the original PHY6222 SDK, with our
+The firmware is the Phyplus **`extBlePeripheral`** sample from the original PHY6222 SDK, with my
 driver and GATT hooks added, built with GCC. The Phyplus SDK is **proprietary and not included** in
-this repository — obtain it from the vendor, then apply the changes below. Our own files live in
+this repository — obtain it from the vendor, then apply the changes below. My own files live in
 `firmware/src/`; drop them into the project's `source/` directory.
 
 Paths below are relative to the SDK's `projects/ble_peripheral/extBlePeripheral/` unless noted.
@@ -53,7 +53,7 @@ Wrap them in `KEEP()`:
 
 ## C. Project Makefile (`gcc/Makefile`)
 
-- Add our driver to the sources: `SRCS += mlb7_ws2812.c` (and `mlb7_probe.c` while debugging boot).
+- Add my driver to the sources: `SRCS += mlb7_ws2812.c` (and `mlb7_probe.c` while debugging boot).
 - `CFLAGS += -fpermissive`
 - Reference the extracted RF object (see A.4), e.g. `LIBS += $(ROOT)/lib/rf/rf_phy_driver.sdk.o`
   (set in `components/gcc/components.mk` under the `CONFIG_SDK_SRC` branch; keep `patch*.c` from source).
@@ -147,5 +147,5 @@ Also make sure CHAR5 is allowed to receive a long write (the sample sets
 
 ---
 
-With A–F applied and our `firmware/src/*` in `source/`, `make` produces
+With A–F applied and my `firmware/src/*` in `source/`, `make` produces
 `build/extBlePeripheral.hex`. See `firmware/README.md` for the build command and `docs/` for flashing.

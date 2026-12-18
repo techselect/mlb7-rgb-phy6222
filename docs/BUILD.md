@@ -3,7 +3,7 @@
 ## Build the firmware
 See [`../firmware/README.md`](../firmware/README.md) and
 [`../firmware/patches/SDK_PATCHES.md`](../firmware/patches/SDK_PATCHES.md). In short: obtain the
-Phyplus PHY6222 SDK, apply our patches, drop `firmware/src/*` into the project's `source/`, then:
+Phyplus PHY6222 SDK, apply my patches, drop `firmware/src/*` into the project's `source/`, then:
 
 ```bash
 cd projects/ble_peripheral/extBlePeripheral/gcc

@@ -5,9 +5,11 @@ Equalizer LED Lights), model **`MLB7-1097-RGB`** — a budget BLE RGB light bar 
 **Phyplus PHY6222 / ST17H66C** SoC — plus a Windows CLI and a native **Home Assistant** integration
 with **per-pixel** control.
 
-The stock light has no useful app or integration. This project replaces its firmware with a clean BLE
-peripheral that exposes a simple GATT protocol, drives the 32 WS2812B LEDs directly, and shows up in
-Home Assistant as an ordinary `light` entity (RGB + brightness + effects) plus a per-pixel service.
+The light ships with an official app ("Monster Basics Light Control") that does basic
+color/brightness/modes — but I wanted more: per-pixel control, no cloud/app dependency, and native
+Home Assistant integration. This project replaces its firmware with a clean BLE peripheral that exposes
+a simple GATT protocol, drives the 32 WS2812B LEDs directly (per-pixel), and shows up in Home Assistant
+as an ordinary `light` entity (RGB + brightness + effects) plus a per-pixel service.
 
 > **Status:** complete and working end-to-end — firmware boots and advertises, the CLI drives it, and
 > the HA integration controls it live.
@@ -45,7 +47,7 @@ that first.
    # Windows (wrapper that runs the above inside WSL):
    .\build.ps1 "C:\path\to\SDK\projects\ble_peripheral\extBlePeripheral"
    ```
-   It copies our sources in, checks the patches are applied, builds, verifies the layout, and drops
+   It copies my sources in, checks the patches are applied, builds, verifies the layout, and drops
    `extBlePeripheral.hex` in `dist/`. See [`firmware/README.md`](firmware/README.md) for the manual steps.
 2. **Flash it** over the UART ROM bootloader (manual power-cycle). See [`docs/BUILD.md`](docs/BUILD.md).
 3. **Control it:**
@@ -57,7 +59,7 @@ that first.
 ```
 build.sh / build.ps1   one-command build (bash; PowerShell wrapper runs it in WSL)
 firmware/
-  src/            our own code: WS2812 driver (+effects/commands) and a bare-metal UART boot probe
+  src/            my own code: WS2812 driver (+effects/commands) and a bare-metal UART boot probe
   patches/        exact edits to make to the (not-included) Phyplus SDK
 tools/
   mlb7_ctl.py     Windows BLE CLI (bleak)
@@ -73,7 +75,7 @@ docs/
 ```
 
 ## What's NOT here (and why)
-- **The Phyplus PHY6222 SDK** — proprietary; obtain it from the vendor. This repo ships only our
+- **The Phyplus PHY6222 SDK** — proprietary; obtain it from the vendor. This repo ships only my
   original code and patch instructions.
 - **Any stock/vendor firmware, flash dump, or decompilation** of the original product — not
   redistributed. Take your own backup before flashing if you want to keep the original firmware.
@@ -86,8 +88,9 @@ docs/
 - Full white at full brightness runs the LEDs/supply hot; the firmware boots at a conservative brightness.
 
 ## License
-MIT (our original work only — see [`LICENSE`](LICENSE)). The excluded Phyplus SDK and any vendor
-firmware are not covered and are not distributed here.
+**MIT** — free to use, modify, and redistribute (commercial use included), **as long as you credit
+`techselect`** by keeping the copyright/attribution notice. See [`LICENSE`](LICENSE). Covers my
+original work only; the excluded Phyplus SDK and any vendor firmware are not covered or distributed here.
 
 ## Acknowledgements
 - Phyplus PHY6222 SDK (`extBlePeripheral` sample) — the BLE stack base.
