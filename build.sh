@@ -126,11 +126,16 @@ if command -v arm-none-eabi-objdump >/dev/null 2>&1 && [ -f "$ELF" ]; then
         && ok ".entry   @ 0x1FFF1838" || warn ".entry not at 0x1FFF1838 (don't KEEP isr_vector)"
 fi
 
+# Collect under a project-specific name (the SDK itself emits extBlePeripheral.hex).
+OUT="mlb7-rgb-phy6222"
 mkdir -p "$REPO_DIR/dist"
-cp "$HEX" "$REPO_DIR/dist/extBlePeripheral.hex"
-[ -f "$ELF" ] && cp "$ELF" "$REPO_DIR/dist/extBlePeripheral.elf" || true
+cp "$HEX" "$REPO_DIR/dist/$OUT.hex"
+[ -f "$ELF" ] && cp "$ELF" "$REPO_DIR/dist/$OUT.elf" || true
+if command -v sha256sum >/dev/null 2>&1; then
+    ( cd "$REPO_DIR/dist" && sha256sum "$OUT.hex" )
+fi
 
 echo
 info "${G}Build complete.${N}"
-echo "  firmware: $REPO_DIR/dist/extBlePeripheral.hex"
+echo "  firmware: $REPO_DIR/dist/$OUT.hex"
 echo "  flash it: see docs/BUILD.md"

@@ -31,7 +31,7 @@ From the repo root, after applying the patches to your SDK:
 .\build.ps1 "C:\path\to\SDK\projects\ble_peripheral\extBlePeripheral"
 ```
 It copies `src/*` into the project, runs preflight checks for every patch in `patches/SDK_PATCHES.md`,
-builds, verifies the ELF layout, and copies `extBlePeripheral.hex` to `dist/`. Flags: `--copy-only`
+builds, verifies the ELF layout, and copies `mlb7-rgb-phy6222.hex` to `dist/`. Flags: `--copy-only`
 (drop sources + check, no build), `--strict` (fail on any missing patch), `--help`.
 
 ### Manual steps (what the script does)

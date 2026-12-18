@@ -48,7 +48,7 @@ that first.
    .\build.ps1 "C:\path\to\SDK\projects\ble_peripheral\extBlePeripheral"
    ```
    It copies my sources in, checks the patches are applied, builds, verifies the layout, and drops
-   `extBlePeripheral.hex` in `dist/`. See [`firmware/README.md`](firmware/README.md) for the manual steps.
+   `mlb7-rgb-phy6222.hex` in `dist/`. See [`firmware/README.md`](firmware/README.md) for the manual steps.
 2. **Flash it** over the UART ROM bootloader (manual power-cycle). See [`docs/BUILD.md`](docs/BUILD.md).
 3. **Control it:**
    - CLI: `python tools/mlb7_ctl.py scan` then `python tools/mlb7_ctl.py rainbow` (needs `pip install bleak`).
