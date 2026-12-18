@@ -44,6 +44,24 @@ is awkward since entry needs a manual power-cycle. Make a copy with a longer win
 try-count constant (`ttcl`) to ~2500 (≈100 s) — so timing the power-on is easy. Run it from its own
 directory (a stray `dis.py` elsewhere on the path can shadow the stdlib `dis` module).
 
+## Back up the stock firmware FIRST (strongly recommended)
+Before you flash anything, dump the original 256 KB so you can always return the light to factory. This
+uses the **same flasher, wiring, and power-cycle** as flashing — it just **reads** instead of writing:
+
+```
+# read the full 256 KB flash (XIP base 0x11000000, size 0x40000) to a file
+python rdwr_phy62x2_long.py -p <PORT> -r rc 0x11000000 0x40000 mlb7-stock-backup.bin
+```
+- Same sequence: power the light **OFF** → start the command → power **ON** during the connect window.
+- **Verify the dump:** the file must be exactly **262144 bytes** (256 KB). Record its checksum and keep
+  the file somewhere safe: `sha256sum mlb7-stock-backup.bin`.
+- **Restore later** (undo everything): write the backup back at the XIP base with the flasher's
+  write-bin command, e.g. `python rdwr_phy62x2_long.py -p <PORT> -e -r wb 0x11000000 mlb7-stock-backup.bin`
+  (confirm the exact bin-write flag with the flasher's `-h`). Restoring the full stock image boots the
+  light exactly as it came from the factory.
+- Do **not** commit or publish your dump — it is vendor firmware (and the repo's `.gitignore` already
+  excludes `*.bin` and `dump/` to help avoid that).
+
 ## Flash (manual power-cycle required)
 ```
 # close any serial monitor on the port first
@@ -71,5 +89,5 @@ advertiser-enable line. (On any OS you can instead use a plain serial terminal a
 
 ## Recovery
 You cannot permanently brick the device — the ROM bootloader always re-enters on power-on. Re-flash a
-known-good image (your own stock backup, or this firmware) with the same procedure. **Take a full flash
-backup before you start** if you want to keep the original vendor firmware.
+known-good image (your **stock backup** from the section above, or this firmware) with the same
+procedure. If you want the option of returning to factory, make that backup **before** your first flash.
