@@ -21,6 +21,11 @@ patch instructions. You supply the SDK.
 See [`../docs/REQUIREMENTS.md`](../docs/REQUIREMENTS.md) for the toolchain, the (not-included) Phyplus
 SDK, the flasher, and the control software — with versions and download links.
 
+### Apply the patches automatically (optional)
+`./apply-patches.sh /path/to/SDK/projects/ble_peripheral/extBlePeripheral` applies most SDK_PATCHES edits in place
+(idempotent; backs up to `*.mlb7.orig`, `--revert` to undo). It flags anything it can't do safely. The
+grafts (clock/dma/libc) and the profile length-getter still need you — see the patch doc.
+
 ### Easy path — the build script
 From the repo root, after applying the patches to your SDK:
 ```bash

@@ -6,6 +6,10 @@ this repository — obtain it from the vendor, then apply the changes below. My 
 `firmware/src/`; drop them into the project's `source/` directory.
 
 Paths below are relative to the SDK's `projects/ble_peripheral/extBlePeripheral/` unless noted.
+
+> **Tip:** `apply-patches.sh` (repo root) performs most of these edits automatically and idempotently
+> (with backups and `--revert`); it reports any step it can't do safely as MANUAL, pointing back here.
+> The grafts in §A and the length-getter in §F still need you.
 Tested with `arm-none-eabi-gcc 14.2.1` + GNU make (in WSL on Windows).
 
 ---

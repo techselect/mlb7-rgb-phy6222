@@ -80,6 +80,7 @@ The fastest path: grab the ready-to-flash image from **[Releases](../../releases
 
 ## Repository layout
 ```
+apply-patches.sh       apply the SDK_PATCHES edits to your SDK tree (idempotent; backups + --revert)
 build.sh / build.ps1   one-command build (bash; PowerShell wrapper runs it in WSL)
 firmware/
   src/            my own code: WS2812 driver (+effects/commands) and a bare-metal UART boot probe
