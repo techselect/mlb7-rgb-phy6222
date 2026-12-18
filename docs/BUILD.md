@@ -20,6 +20,10 @@ silkscreen test pads just above the main IC** — see the teardown photos in the
 [README](../README.md#teardown) (`docs/img/teardown-3-*` / `teardown-4-*`). Solder three wires from a
 **3.3 V** USB-UART adapter:
 
+![Controller close-up — the P9 and P10 UART pads sit just above the MCU, with 3V3/GND to the right](img/teardown-4-controller-closeup.jpg)
+
+*The `P9` and `P10` pads are the labeled silkscreen test points just above the main IC; `3V3`/`GND` are to the right of it.*
+
 | Adapter pin | Solder to board pad | Notes |
 |---|---|---|
 | **TX** | **`P10`** (chip RX) | adapter transmit → chip receive |
