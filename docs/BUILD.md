@@ -14,6 +14,24 @@ make
 Toolchain: `arm-none-eabi-gcc` 14.x + GNU make. Verify `.jumptbl` @ `0x1FFF0000` and `.entry` @
 `0x1FFF1838` in the ELF before flashing.
 
+## Wiring — where to solder
+Open the bar and find the controller PCB (`QSD-MB-06-3528`). The UART is broken out as **labeled
+silkscreen test pads just above the main IC** — see the teardown photos in the
+[README](../README.md#teardown) (`docs/img/teardown-3-*` / `teardown-4-*`). Solder three wires from a
+**3.3 V** USB-UART adapter:
+
+| Adapter pin | Solder to board pad | Notes |
+|---|---|---|
+| **TX** | **`P10`** (chip RX) | adapter transmit → chip receive |
+| **RX** | **`P9`** (chip TX) | chip transmit → adapter receive; this is also the debug-log line |
+| **GND** | **`GND`** | shared ground (a `GND` pad is next to `3V3`, right of the MCU) |
+
+Notes:
+- **Use a 3.3 V adapter.** 5 V logic can damage the PHY6222. Do **not** also connect the adapter's
+  3V3/5V — the light is powered from its own **micro-USB** port (that's how you power-cycle it).
+- There is **no reset line**; bootloader entry is by timing + a power-cycle (below).
+- `P9`/`P10` are the pads labeled right above the MCU; `R9` is to their left and `R13`/`R10` to the right.
+
 ## Flasher
 Flashing uses the PHY62x2 UART ROM bootloader. The well-known open flasher is pvvx's
 **`rdwr_phy62x2.py`** (from the PHY62x2 / THB2 tooling). Its default connect window is only ~10 s, which
