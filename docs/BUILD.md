@@ -37,6 +37,22 @@ Notes:
 - There is **no reset line**; bootloader entry is by timing + a power-cycle (below).
 - `P9`/`P10` are the pads labeled right above the MCU; `R9` is to their left and `R13`/`R10` to the right.
 
+## Powering the light during flashing
+Power the light from **its own micro-USB port** (the `USB1` connector — 5 V in; an on-board regulator
+makes the 3.3 V the chip runs on). The USB-UART adapter supplies **only TX / RX / GND** — do **not** feed
+5 V or 3.3 V from the adapter into the board.
+
+Entering the ROM bootloader requires a **power-cycle at the right moment** (there's no reset pin), so make
+the 5 V easy to interrupt:
+- a USB cable with an **inline on/off switch**, or a **switched USB hub** port, or simply
+  **unplug/replug the micro-USB**. Any of these works — the long connect window (~100 s) gives you time.
+- **Common ground:** if you power the micro-USB from the **same computer** your UART adapter is on, the
+  grounds are already shared. Either way the adapter's `GND` wire to the board ties the UART ground to
+  the board, so you're fine; just don't float the grounds between two separate supplies.
+
+**Full sequence:** wire TX/RX/GND → light **OFF** (USB unplugged) → start the flasher (or backup) command
+→ plug the **micro-USB in** during the connect window → let it finish (`reset - ok`).
+
 ## Flasher
 Flashing uses the PHY62x2 UART ROM bootloader. The well-known open flasher is pvvx's
 **`rdwr_phy62x2.py`** (from the PHY62x2 / THB2 tooling). Its default connect window is only ~10 s, which
