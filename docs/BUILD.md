@@ -20,9 +20,10 @@ silkscreen test pads just above the main IC** — see the teardown photos in the
 [README](../README.md#teardown) (`docs/img/teardown-3-*` / `teardown-4-*`). Solder three wires from a
 **3.3 V** USB-UART adapter:
 
-![Controller close-up — the P9 and P10 UART pads sit just above the MCU, with 3V3/GND to the right](img/teardown-4-controller-closeup.jpg)
+![Controller board — micro-USB (power), the MCU, and the P10/P9/3V3/GND UART pads](img/wiring-uart-pads.jpg)
 
-*The `P9` and `P10` pads are the labeled silkscreen test points just above the main IC; `3V3`/`GND` are to the right of it.*
+*Left: micro-USB (power). Center: the PHY6222 MCU and 16 MHz crystal. Right of the MCU: the labeled
+`P10`, `P9`, `3V3`, and `GND` pads — solder TX→`P10`, RX→`P9`, GND→`GND`.*
 
 | Adapter pin | Solder to board pad | Notes |
 |---|---|---|
