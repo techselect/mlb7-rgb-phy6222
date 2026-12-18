@@ -268,6 +268,24 @@ the original vendor firmware (reverse-engineered from a dump; not redistributed)
 - **14.5** Static extraction of the stock opcode table is impractical (LED LUTs pollute byte scans §7.5);
   sniff the app or just go custom.
 
+## 15. Teardown / PCB (visual confirmation)
+Photos: `docs/img/teardown-*.jpg` (in the README gallery). The teardown corroborates several findings
+and adds board-level detail:
+- **15.1** LED PCB silkscreen is numbered **`LED1` … `LED32`** — visual confirmation of **32** addressable
+  WS2812B LEDs in one strip, split across four egg-crate diffuser segments.
+- **15.2** Controller board silkscreen part number: **`QSD-MB-06-3528`**, date code **`20210916`**
+  (the `3528` likely refers to the LED package size).
+- **15.3** A **16.000 MHz** crystal (`Y1`/`XC7`) sits next to the MCU — confirms the 16 MHz XTAL (§3.6)
+  that the ROM doubles to the 32 MHz the firmware runs at.
+- **15.4** **`P9` and `P10` are labeled silkscreen test pads just above the MCU** (with `R9` to the left,
+  `R13`/`R10` to the right, and `3V3` / `GND` pads nearby). These are the UART break-out and the easiest
+  solder points: **P9 = UART TX / debug log / LED-power rail, P10 = UART RX** (§4.1, §5.2–5.3).
+- **15.5** Power is a **micro-USB** connector (`USB1`, with `B+`/`B-` pads); it is used only for 5 V power —
+  flashing/logging is done on the P9/P10 UART pads, not USB data.
+- **15.6** An electret **microphone** (`MIC`) is populated — the hardware for the stock sound-reactive mode.
+- **15.7** Three tactile buttons are silkscreened **`POWER`**, **`COLOR-BRIGHT`**, **`MODE-SPEED`** (the
+  physical controls mapped to the button GPIOs in §5.5).
+
 ---
 
 *Reverse-engineering and custom firmware by **techselect**. Hardware is a generic Phyplus PHY6222

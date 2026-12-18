@@ -31,12 +31,31 @@ as an ordinary `light` entity (RGB + brightness + effects) plus a per-pixel serv
 
 Full detail in [`docs/HARDWARE.md`](docs/HARDWARE.md).
 
+## Teardown
+| | |
+|---|---|
+| ![LED bar in housing](docs/img/teardown-1-led-bar-in-housing.jpg) | ![LED PCB, LED1–LED32](docs/img/teardown-2-led-pcb-32-leds.jpg) |
+| The light bar: the LED strip seated in its housing, with the segmented diffuser below. | The LED PCB — silkscreen **LED1…LED32** confirms **32 addressable WS2812B** LEDs, with the four egg-crate diffuser segments. |
+| ![Controller and buttons](docs/img/teardown-3-controller-and-buttons.jpg) | ![Controller close-up](docs/img/teardown-4-controller-closeup.jpg) |
+| The controller end — board **`QSD-MB-06-3528`** (date `20210916`) with three buttons: **POWER**, **COLOR-BRIGHT**, **MODE-SPEED**. | Close-up: the PHY6222 MCU (U4), the **16 MHz crystal**, micro-USB power, and the microphone (sound-reactive mode). |
+
 ## Requirements
 Toolchain, the (not-included) Phyplus SDK, the flasher, and the control-side software — **with exact
 versions and where to download each** — are in **[`docs/REQUIREMENTS.md`](docs/REQUIREMENTS.md)**. Read
 that first.
 
 ## Quick start
+
+### Option A — flash the prebuilt firmware (no SDK, no build) ⚡
+The fastest path: grab the ready-to-flash image from **[Releases](../../releases)** and flash it.
+1. Download **`mlb7-rgb-phy6222-vX.Y.Z.hex`** (and `SHA256SUMS.txt`) from the latest release.
+2. *(optional)* verify it: `sha256sum -c SHA256SUMS.txt`. The published build is **reproducible** — a
+   `make clean && make` from source yields the identical SHA-256, so the release is byte-for-byte the
+   firmware I run on my own unit.
+3. Flash it over the UART ROM bootloader (manual power-cycle) — see [`docs/BUILD.md`](docs/BUILD.md).
+4. Control it (see Option B step 3).
+
+### Option B — build from source
 1. **Build the firmware** — get the Phyplus PHY6222 SDK (see Requirements) and apply
    [`firmware/patches/SDK_PATCHES.md`](firmware/patches/SDK_PATCHES.md). Then run the build script,
    pointing it at your SDK project:
@@ -73,6 +92,8 @@ docs/
   PROTOCOL.md     the GATT command protocol (opcode table)
   JOURNEY.md      the reverse-engineering story: findings, dead ends, and fixes
   FINDINGS.md     exhaustive technical discovery log — every register, offset, quirk, dead end
+  img/            teardown photos
+CHANGELOG.md
 ```
 
 ## What's NOT here (and why)

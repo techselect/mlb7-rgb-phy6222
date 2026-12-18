@@ -38,4 +38,4 @@ interrupt-disable window so BLE interrupts can't tear the timing (otherwise the 
 
 ## Programmer
 Any 3.3 V USB-UART adapter on the chip's UART pins (TX↔P10 RX, RX↔P9 TX, GND). There is no reset line,
-so bootloader entry is done by power-cycling the light during the flasher's connect window.
+so bootloader entry is done by power-cycling the light during the flasher's connect window. The board breaks out **`P9`** and **`P10`** as labeled silkscreen test pads just above the MCU (with `3V3`/`GND` nearby) — the easiest solder points for the adapter. See the teardown photos in the project README.

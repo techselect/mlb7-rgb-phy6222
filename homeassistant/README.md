@@ -41,3 +41,57 @@ RGB → `02`, effect → `04`, brightness → `03`, on/off → `01`, `set_pixel`
 - `const.py` has `DEFAULT_MAC = 66:55:44:33:22:11` and the effect map. If you changed the firmware's
   MAC, update discovery/entry accordingly.
 - `manifest.json` `documentation` and `codeowners` are placeholders — set them to your fork.
+
+
+## Examples
+
+Assumes the entity is `light.mlb7_1097_rgb` (yours may differ — check **Developer Tools → States**).
+
+### Turn on warm orange at low brightness
+```yaml
+service: light.turn_on
+target: { entity_id: light.mlb7_1097_rgb }
+data:
+  rgb_color: [255, 80, 0]
+  brightness: 60
+```
+
+### Use an effect
+```yaml
+service: light.turn_on
+target: { entity_id: light.mlb7_1097_rgb }
+data:
+  effect: Rainbow        # Solid | Rainbow | Breathe | Chase
+```
+
+### Set a single pixel (or all) via the custom service
+```yaml
+service: mlb7_rgb.set_pixel
+target: { entity_id: light.mlb7_1097_rgb }
+data:
+  index: 5               # 0..31, or 255 for all
+  rgb_color: [0, 255, 0]
+```
+
+### Automation — rainbow at sunset, off at sunrise
+```yaml
+automation:
+  - alias: "MLB7 rainbow at sunset"
+    trigger: { platform: sun, event: sunset }
+    action:
+      - service: light.turn_on
+        target: { entity_id: light.mlb7_1097_rgb }
+        data: { effect: Rainbow, brightness: 120 }
+  - alias: "MLB7 off at sunrise"
+    trigger: { platform: sun, event: sunrise }
+    action:
+      - service: light.turn_off
+        target: { entity_id: light.mlb7_1097_rgb }
+```
+
+### Lovelace card
+```yaml
+type: light
+entity: light.mlb7_1097_rgb
+name: Light Bar
+```
