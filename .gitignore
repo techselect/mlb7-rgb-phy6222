@@ -1,0 +1,31 @@
+# Build output
+*.o
+*.elf
+*.map
+*.asm
+*.lst
+build/
+obj/
+
+# Firmware images are build artifacts / release assets, not source
+*.hex
+*.bin
+dist/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Never commit device dumps or vendor firmware
+dump/
+*flash*.bin
+*flash*.bin.c
+ghidra*/

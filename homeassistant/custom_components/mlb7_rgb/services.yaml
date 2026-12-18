@@ -1,0 +1,23 @@
+set_pixel:
+  name: Set Pixel
+  description: Set an individual LED (0-31, or 255 for all) on the MLB7-1097-RGB light bar.
+  target:
+    entity:
+      integration: mlb7_rgb
+      domain: light
+  fields:
+    index:
+      name: LED Index
+      description: LED index (0 to 31, or 255 for all LEDs).
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 255
+          mode: box
+    rgb_color:
+      name: RGB Color
+      description: Red, Green, Blue color (0-255 each).
+      required: true
+      selector:
+        color_rgb:
