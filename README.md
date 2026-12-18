@@ -49,9 +49,11 @@ that first.
 ### Option A — flash the prebuilt firmware (no SDK, no build) ⚡
 The fastest path: grab the ready-to-flash image from **[Releases](../../releases)** and flash it.
 1. Download **`mlb7-rgb-phy6222-vX.Y.Z.hex`** (and `SHA256SUMS.txt`) from the latest release.
-2. *(optional)* verify it: `sha256sum -c SHA256SUMS.txt`. The published build is **reproducible** — a
-   `make clean && make` from source yields the identical SHA-256, so the release is byte-for-byte the
-   firmware I run on my own unit.
+2. *(optional)* verify it: `sha256sum -c SHA256SUMS.txt`. The build is **reproducible** — a
+   `make clean && make` yields the identical SHA-256, so the release is byte-for-byte the firmware I run
+   on my own unit. ⚠️ Reproducibility holds **when built against the same SDK tree documented in
+   [`docs/REQUIREMENTS.md`](docs/REQUIREMENTS.md) (§3)**; a different SDK copy/version may produce a
+   different binary.
 3. Flash it over the UART ROM bootloader (manual power-cycle) — see [`docs/BUILD.md`](docs/BUILD.md).
 4. Control it (see Option B step 3).
 
@@ -68,6 +70,8 @@ The fastest path: grab the ready-to-flash image from **[Releases](../../releases
    ```
    It copies my sources in, checks the patches are applied, builds, verifies the layout, and drops
    `mlb7-rgb-phy6222.hex` in `dist/`. See [`firmware/README.md`](firmware/README.md) for the manual steps.
+   > The built `dist/mlb7-rgb-phy6222.hex` is **byte-identical** to the released
+   > `mlb7-rgb-phy6222-vX.Y.Z.hex` (same SHA-256 — the release just adds the version to the filename).
 2. **Flash it** over the UART ROM bootloader (manual power-cycle). See [`docs/BUILD.md`](docs/BUILD.md).
 3. **Control it:**
    - CLI: `python tools/mlb7_ctl.py scan` then `python tools/mlb7_ctl.py rainbow` (needs `pip install bleak`).
@@ -92,6 +96,7 @@ docs/
   PROTOCOL.md     the GATT command protocol (opcode table)
   JOURNEY.md      the reverse-engineering story: findings, dead ends, and fixes
   FINDINGS.md     exhaustive technical discovery log — every register, offset, quirk, dead end
+  TROUBLESHOOTING.md  common problems and fixes (flashing, boot log, BLE, LEDs, build)
   img/            teardown photos
 CHANGELOG.md
 ```

@@ -36,6 +36,8 @@ and is controllable from a CLI and Home Assistant.
 
 ### Release artifact
 - `mlb7-rgb-phy6222-v1.0.0.hex` — SHA-256 `bdce4a2b4f5f71e41a3733febb9b26b455cfdcda62d38f613ef99ad80caf8614`.
-  Reproducible: `make clean && make` yields the identical hash, i.e. byte-for-byte the flashed firmware.
+  Reproducible: `make clean && make` yields the identical hash, i.e. byte-for-byte the flashed firmware —
+  **when built against the SDK tree documented in `docs/REQUIREMENTS.md` §3** (a different SDK copy may differ).
+  The built `dist/mlb7-rgb-phy6222.hex` is byte-identical to this release asset (the release adds the version to the name).
 
 [1.0.0]: ../../releases/tag/v1.0.0

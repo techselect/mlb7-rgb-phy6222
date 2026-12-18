@@ -54,11 +54,22 @@ the 5 V easy to interrupt:
 → plug the **micro-USB in** during the connect window → let it finish (`reset - ok`).
 
 ## Flasher
-Flashing uses the PHY62x2 UART ROM bootloader. The well-known open flasher is pvvx's
-**`rdwr_phy62x2.py`** (from the PHY62x2 / THB2 tooling). Its default connect window is only ~10 s, which
-is awkward since entry needs a manual power-cycle. Make a copy with a longer window — set the
-try-count constant (`ttcl`) to ~2500 (≈100 s) — so timing the power-on is easy. Run it from its own
-directory (a stray `dis.py` elsewhere on the path can shadow the stdlib `dis` module).
+Flashing uses the PHY62x2 UART ROM bootloader. The flasher is pvvx's **`rdwr_phy62x2.py`** (from the
+PHY62x2 / THB2 tooling — <https://github.com/pvvx/THB2>). It isn't bundled here (no explicit license on
+the file); download it from pvvx.
+
+Its default connect window is only ~10 s, which is awkward with a manual power-cycle. **Make one edit**
+to widen it — in `rdwr_phy62x2.py`, inside `def Connect(...)`, change:
+
+```python
+ttcl = 250      # -> change to:
+ttcl = 2500     # ~100 s window
+```
+
+Save it as e.g. `rdwr_phy62x2_long.py`. Run the flasher **from its own directory** (a stray `dis.py`
+elsewhere on the path shadows the stdlib `dis` module and breaks it).
+
+Stuck? See [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md#flashing).
 
 ## Back up the stock firmware FIRST (strongly recommended)
 Before you flash anything, dump the original 256 KB so you can always return the light to factory. This

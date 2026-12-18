@@ -53,6 +53,20 @@ How to acquire it:
 If your SDK copy is missing the `clock` driver, `dma.h`, or a `libc`, take them from **pvvx/THB2** (the
 patch instructions explain exactly which files).
 
+### Build provenance & reproducibility (the published binary)
+The released `.hex` was built against this exact base:
+- **`PHY62XX_SDK` 3.1.3** — the firmware reports `SDK Version ID 00030103` in its boot banner.
+- GCC project tree `phy62x2-SDK-main` → `projects/ble_peripheral/extBlePeripheral`.
+- Grafted from **pvvx/THB2**: `components/driver/clock/clock.{c,h}`, `components/driver/dma/dma.h`
+  (the `libc/*.c` shims are my own, in this repo).
+- Toolchain `arm-none-eabi-gcc` **14.2.1**.
+
+**Reproducibility caveat:** `make clean && make` against *this* SDK tree yields the byte-identical
+SHA-256 (`bdce4a2b…`). A **different SDK copy or version may produce a different binary** — the ROM-symbol
+tables, precompiled libs, and patch sources vary between mirrors. If you want third-party-verifiable
+reproducibility, **pin the exact SDK tree you used** (e.g. a private mirror/fork at a fixed commit) and
+record its commit hash here.
+
 ---
 
 ## 4. Flasher
