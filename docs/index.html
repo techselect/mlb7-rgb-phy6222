@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mlb7-rgb-phy6222 — Custom firmware &amp; Home Assistant for the Monster Basics MLB7-1097-RGB (Phyplus PHY6222)</title>
+<meta name="description" content="Open-source custom firmware, a Windows BLE CLI, and a native Home Assistant integration for the Monster Basics Multicolor Light Bar (model MLB7-1097-RGB) — a BLE RGB light bar built on the Phyplus PHY6222 / ST17H66C SoC. Per-pixel control of its 32 WS2812B LEDs over a documented GATT protocol.">
+<meta name="keywords" content="mlb7-rgb-phy6222, MLB7-1097-RGB, Monster Basics Multicolor Light Bar, PHY6222, ST17H66C, Phyplus, custom firmware, BLE, Bluetooth Low Energy, WS2812B, RGB light bar, Home Assistant, reverse engineering, GATT, per-pixel, Cortex-M0">
+<meta name="author" content="techselect">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://techselect.github.io/mlb7-rgb-phy6222/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="mlb7-rgb-phy6222">
+<meta property="og:title" content="mlb7-rgb-phy6222 — custom firmware & Home Assistant for the Monster MLB7-1097-RGB (PHY6222)">
+<meta property="og:description" content="Open custom firmware + Home Assistant integration for the Monster Basics MLB7-1097-RGB BLE RGB light bar (Phyplus PHY6222 / ST17H66C). Per-pixel control of 32 WS2812B LEDs.">
+<meta property="og:url" content="https://techselect.github.io/mlb7-rgb-phy6222/">
+<meta property="og:image" content="https://techselect.github.io/mlb7-rgb-phy6222/img/teardown-2-led-pcb-32-leds.jpg">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="mlb7-rgb-phy6222 — custom firmware & Home Assistant for the Monster MLB7-1097-RGB">
+<meta name="twitter:description" content="Open custom firmware + Home Assistant integration for the Monster Basics MLB7-1097-RGB BLE RGB light bar (Phyplus PHY6222 / ST17H66C).">
+<meta name="twitter:image" content="https://techselect.github.io/mlb7-rgb-phy6222/img/teardown-2-led-pcb-32-leds.jpg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "mlb7-rgb-phy6222",
+  "alternateName": "Monster Basics MLB7-1097-RGB custom firmware",
+  "description": "Open-source custom firmware, a Windows BLE CLI, and a native Home Assistant integration for the Monster Basics Multicolor Light Bar (model MLB7-1097-RGB), a BLE RGB light bar built on the Phyplus PHY6222 / ST17H66C SoC. Drives 32 WS2812B LEDs with per-pixel control over a documented GATT protocol.",
+  "codeRepository": "https://github.com/techselect/mlb7-rgb-phy6222",
+  "url": "https://techselect.github.io/mlb7-rgb-phy6222/",
+  "programmingLanguage": ["C", "Python"],
+  "runtimePlatform": "Phyplus PHY6222 / ST17H66C (ARM Cortex-M0, BLE 5)",
+  "operatingSystem": "Bare-metal firmware; Home Assistant; Windows/Linux CLI",
+  "license": "https://opensource.org/licenses/MIT",
+  "author": { "@type": "Person", "name": "techselect" },
+  "keywords": "mlb7-rgb-phy6222, MLB7-1097-RGB, PHY6222, ST17H66C, Phyplus, custom firmware, BLE, WS2812B, Home Assistant, reverse engineering"
+}
+</script>
+
+<style>
+  :root { --bg:#0d1117; --panel:#161b22; --border:#30363d; --fg:#e6edf3; --mut:#9da7b3; --accent:#58a6ff; --accent2:#f0c674; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width:860px; margin:0 auto; padding:0 20px 80px; }
+  header { padding:56px 0 28px; border-bottom:1px solid var(--border); }
+  h1 { font-size:2.1rem; line-height:1.2; margin:0 0 .4em; }
+  h1 .slug { color:var(--accent2); font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+  .tag { color:var(--mut); font-size:1.12rem; margin:0; }
+  .badges { margin:22px 0 0; display:flex; flex-wrap:wrap; gap:8px; }
+  .badge { background:var(--panel); border:1px solid var(--border); border-radius:6px; padding:6px 12px; font-size:.85rem; color:var(--fg); }
+  .cta { margin:26px 0 0; display:flex; flex-wrap:wrap; gap:10px; }
+  .btn { background:var(--accent); color:#04101f; font-weight:600; padding:10px 18px; border-radius:7px; }
+  .btn.alt { background:var(--panel); color:var(--fg); border:1px solid var(--border); }
+  h2 { font-size:1.4rem; margin:44px 0 10px; padding-top:10px; }
+  h3 { font-size:1.08rem; margin:22px 0 6px; }
+  code { background:var(--panel); border:1px solid var(--border); border-radius:5px; padding:1px 6px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.9em; }
+  pre { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:14px 16px; overflow:auto; }
+  pre code { border:0; padding:0; background:none; }
+  ul { padding-left:1.25em; } li { margin:4px 0; }
+  table { border-collapse:collapse; width:100%; margin:12px 0; font-size:.95rem; }
+  th,td { border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--panel); }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:14px 0; }
+  .grid img { width:100%; border-radius:8px; border:1px solid var(--border); }
+  footer { margin-top:56px; padding-top:22px; border-top:1px solid var(--border); color:var(--mut); font-size:.9rem; }
+  @media (max-width:620px){ .grid{grid-template-columns:1fr;} h1{font-size:1.7rem;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1><span class="slug">mlb7-rgb-phy6222</span><br>Custom firmware &amp; Home Assistant for the Monster Basics MLB7-1097-RGB</h1>
+  <p class="tag">Open custom firmware, a BLE CLI, and a native Home Assistant integration for the
+  <strong>Monster Basics Multicolor Light Bar</strong> (model <strong>MLB7-1097-RGB</strong>) — a budget
+  Bluetooth&nbsp;LE RGB light bar built on the <strong>Phyplus PHY6222 / ST17H66C</strong> SoC, with
+  true <strong>per-pixel</strong> control of its 32 WS2812B LEDs.</p>
+  <div class="badges">
+    <span class="badge">PHY6222 · ST17H66C</span>
+    <span class="badge">ARM Cortex-M0 · BLE 5</span>
+    <span class="badge">32× WS2812B</span>
+    <span class="badge">Home Assistant</span>
+    <span class="badge">MIT license</span>
+    <span class="badge">Status: complete &amp; working</span>
+  </div>
+  <div class="cta">
+    <a class="btn" href="https://github.com/techselect/mlb7-rgb-phy6222">GitHub repository →</a>
+    <a class="btn alt" href="https://github.com/techselect/mlb7-rgb-phy6222/releases">Prebuilt firmware (Releases)</a>
+    <a class="btn alt" href="https://github.com/techselect/mlb7-rgb-phy6222#readme">Full README</a>
+  </div>
+</header>
+
+<h2>What is this?</h2>
+<p>The <strong>MLB7-1097-RGB</strong> ships with an official app ("Monster Basics Light Control") that only
+does basic color, brightness and modes. <code>mlb7-rgb-phy6222</code> replaces the stock firmware with a
+clean, open BLE peripheral that exposes a simple, documented GATT protocol, drives the 32 WS2812B LEDs
+directly with <strong>per-pixel</strong> addressing, and appears in <strong>Home Assistant</strong> as an
+ordinary <code>light</code> entity (RGB + brightness + effects) plus a per-pixel service — no cloud and no
+vendor app required.</p>
+
+<h2>Features</h2>
+<ul>
+  <li>Custom BLE peripheral firmware for the <strong>Phyplus PHY6222</strong> (built from the Phyplus SDK + the patches in this repo).</li>
+  <li>32× <strong>WS2812B</strong> driver over hardware SPI (pin P22), flicker-free.</li>
+  <li>Effects — <strong>Solid, Rainbow, Breathe, Chase</strong> — global brightness, and <strong>per-pixel</strong> + bulk pixel writes.</li>
+  <li>Simple, documented <strong>GATT protocol</strong> (service <code>0xFFF0</code>, characteristic <code>0xFFF5</code>).</li>
+  <li>Legacy connectable advertising — visible to any phone, BlueZ, or Home Assistant.</li>
+  <li>Windows/Linux BLE CLI (<code>tools/mlb7_ctl.py</code>, using <code>bleak</code>).</li>
+  <li>Native <strong>Home Assistant</strong> custom integration (<code>mlb7_rgb</code>).</li>
+</ul>
+
+<h2>Hardware at a glance</h2>
+<table>
+  <tr><th>MCU</th><td>ST17H66C = Phyplus PHY6222 (ARM Cortex-M0, BLE 5), 256&nbsp;KB flash, XIP @ <code>0x11000000</code></td></tr>
+  <tr><th>LEDs</th><td>32× WS2812B on <strong>P22</strong> via <strong>SPI0</strong> (6.4&nbsp;MHz, GRB order)</td></tr>
+  <tr><th>Debug/log</th><td>UART TX on <strong>P9 @ 115200</strong> (also the LED power rail — idles high)</td></tr>
+  <tr><th>Clock</th><td>Runs at <strong>32&nbsp;MHz</strong> (the ROM doubler clock; the 48&nbsp;MHz DLL fails on this silicon)</td></tr>
+  <tr><th>Controller board</th><td><code>QSD-MB-06-3528</code> — POWER, COLOR-BRIGHT, MODE-SPEED buttons, 16&nbsp;MHz crystal, micro-USB, microphone</td></tr>
+</table>
+
+<div class="grid">
+  <img src="img/teardown-2-led-pcb-32-leds.jpg" alt="MLB7-1097-RGB LED PCB with 32 addressable WS2812B LEDs">
+  <img src="img/teardown-4-controller-closeup.jpg" alt="PHY6222 / ST17H66C controller board close-up">
+</div>
+
+<h2>Quick start</h2>
+<h3>Option A — flash the prebuilt firmware (no SDK, no build)</h3>
+<ol>
+  <li>Download <code>mlb7-rgb-phy6222-vX.Y.Z.hex</code> + <code>SHA256SUMS.txt</code> from
+      <a href="https://github.com/techselect/mlb7-rgb-phy6222/releases">Releases</a>.</li>
+  <li>Flash it over the UART ROM bootloader (manual power-cycle).</li>
+  <li>Control it from the CLI or Home Assistant.</li>
+</ol>
+<h3>Option B — control from Home Assistant</h3>
+<pre><code>Copy homeassistant/custom_components/mlb7_rgb/ into config/custom_components/,
+restart Home Assistant, then add the auto-discovered device.</code></pre>
+
+<h2>Documentation</h2>
+<ul>
+  <li><a href="https://github.com/techselect/mlb7-rgb-phy6222/blob/main/docs/REQUIREMENTS.md">Requirements</a> — toolchain, SDK, flasher, control software</li>
+  <li><a href="https://github.com/techselect/mlb7-rgb-phy6222/blob/main/docs/HARDWARE.md">Hardware</a> — chip, pins, clock, WS2812-over-SPI, ROM bootloader</li>
+  <li><a href="https://github.com/techselect/mlb7-rgb-phy6222/blob/main/docs/BUILD.md">Build</a> — build, flash, boot-log capture, recovery</li>
+  <li><a href="https://github.com/techselect/mlb7-rgb-phy6222/blob/main/docs/PROTOCOL.md">Protocol</a> — the GATT command opcode table</li>
+  <li><a href="https://github.com/techselect/mlb7-rgb-phy6222/blob/main/docs/JOURNEY.md">Journey</a> &amp; <a href="https://github.com/techselect/mlb7-rgb-phy6222/blob/main/docs/FINDINGS.md">Findings</a> — the full reverse-engineering log</li>
+  <li><a href="https://github.com/techselect/mlb7-rgb-phy6222/blob/main/docs/TROUBLESHOOTING.md">Troubleshooting</a></li>
+</ul>
+
+<footer>
+  <p><strong>mlb7-rgb-phy6222</strong> — custom firmware for the Monster Basics MLB7-1097-RGB / Phyplus
+  PHY6222 (ST17H66C) BLE RGB light bar. Unofficial, third-party work with no affiliation to the product's
+  maker or to Phyplus. MIT licensed. © <span id="y">2026</span> techselect.</p>
+  <p>Keywords: mlb7-rgb-phy6222 · MLB7-1097-RGB · Monster Basics Multicolor Light Bar · PHY6222 · ST17H66C ·
+  Phyplus · custom firmware · BLE · WS2812B · Home Assistant · reverse engineering · GATT · per-pixel.</p>
+  <script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</footer>
+</div>
+</body>
+</html>

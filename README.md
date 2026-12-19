@@ -1,9 +1,11 @@
-# Monster Basics Multicolor Light Bar (MLB7-1097-RGB) — custom firmware + Home Assistant
+# mlb7-rgb-phy6222 — Monster Basics Multicolor Light Bar (MLB7-1097-RGB) custom firmware + Home Assistant
 
-Open custom firmware for the **Monster Basics Multicolor Light Bar** (Sound-Reactive Color Flow
-Equalizer LED Lights), model **`MLB7-1097-RGB`** — a budget BLE RGB light bar built on the
-**Phyplus PHY6222 / ST17H66C** SoC — plus a Windows CLI and a native **Home Assistant** integration
-with **per-pixel** control.
+**`mlb7-rgb-phy6222`** is open custom firmware for the **Monster Basics Multicolor Light Bar**
+(Sound-Reactive Color Flow Equalizer LED Lights), model **`MLB7-1097-RGB`** — a budget **BLE** RGB light
+bar built on the **Phyplus PHY6222 / ST17H66C** SoC — plus a Windows CLI and a native **Home Assistant**
+integration with **per-pixel** control of its 32 WS2812B LEDs.
+
+🔗 **Project site:** <https://techselect.github.io/mlb7-rgb-phy6222/>
 
 The light ships with an official app ("Monster Basics Light Control") that does basic
 color/brightness/modes — but I wanted more: per-pixel control, no cloud/app dependency, and native

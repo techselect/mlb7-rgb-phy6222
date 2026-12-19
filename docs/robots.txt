@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://techselect.github.io/mlb7-rgb-phy6222/sitemap.xml
